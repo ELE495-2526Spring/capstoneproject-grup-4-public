@@ -62,8 +62,10 @@ The system picks electronic components (resistors and diodes) from a feeder plat
 ---
 
 ## Repository Structure
+
 > [!NOTE]
 > Edit after project upload.
+
 ```
 capstoneproject-grup-4/
 ├── code/
@@ -87,6 +89,10 @@ capstoneproject-grup-4/
 ---
 
 ## Installation
+
+> [!NOTE]
+> Edit after project upload.
+
 ### Prerequisites
 
 - Raspberry Pi 4 with Raspberry Pi OS (64-bit)
@@ -152,21 +158,35 @@ vacuum pick → vision check → test station → measure
 
 ## Screenshots
 
-### System Architecture
-![General System Overview](docs/architecture.png)
+> [!NOTE]
+> Screenshots will be updated after project upload.
 
-### Interface Architecture  
-![Interface Architecture](docs/interface_architecture.png)
+### System Architecture
+<p align="center">
+  <img src="docs/architecture.png" width="700"/>
+</p>
+
+### Interface Architecture
+<p align="center">
+  <img src="docs/interface_architecture.png" width="700"/>
+</p>
 
 ### Dashboard
-![Dashboard](docs/dashboard.jpeg)
+<p align="center">
+  <img src="docs/dashboard.jpeg" width="700"/>
+</p>
 
 ### Machine
-![Machine Overview](docs/machine.png)
+<p align="center">
+  <img src="docs/machine.png" width="700"/>
+</p>
 
 ---
 
 ## Acknowledgements
+
+> [!NOTE]
+> GitHub profiles will be added as team members join the repository.
 
 | Contributor | Role | GitHub |
 |---|---|---|
