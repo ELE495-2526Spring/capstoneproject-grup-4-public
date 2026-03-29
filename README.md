@@ -1,4 +1,5 @@
 # TOBB ETÜ ELE495 - Capstone Project
+## Group4 - Design of an SMD Pick and Place Machine
 
 # Table of Contents
 - [Introduction](#introduction)
@@ -8,33 +9,183 @@
 - [Screenshots](#screenshots)
 - [Acknowledgements](#acknowledgements)
 
+---
+
 ## Introduction
-Provide a brief overview of the project, its purpose, and what problem it aims to solve.
+This repository contains the complete implementation of an autonomous SMD (Surface Mount Device) pick-and-place machine developed as a capstone project at TOBB University of Economics and Technology (ELE 495, 2025–2026).
+
+The system picks electronic components (resistors and diodes) from a feeder platform, transports them to a test station for electrical measurement, and places them onto a PCB at predefined positions.  The project integrates mechanical design, embedded firmware, computer vision, and a web-based control interface into a single autonomous platform.
 
 ## Features
-List the key features and functionalities of the project.
-- Hardware: The hardware components used (should be listed with links)
-- Operating System and packages
-- Applications 
-- Services 
 
-## Installation
-Describe the steps required to install and set up the project. Include any prerequisites, dependencies, and commands needed to get the project running.
+### Hardware
 
-```bash
-# Example commands
-git clone https://github.com/username/project-name.git
-cd project-name
+| Component | Description |
+|---|---|
+| [Raspberry Pi 4 (4GB)](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | Main controller, runs Flask server inside Docker |
+| [Arduino Uno - GRBL](https://www.arduino.cc/en/Guide/ArduinoUno) | CNC motor controller, receives G-code over serial |
+| [Arduino Uno - Test Station](https://www.arduino.cc/en/Guide/ArduinoUno) | Measures resistance and diode direction via voltage divider |
+| [Raspberry Pi Camera Module V2](https://www.raspberrypi.com/products/camera-module-v2/) | Live MJPEG stream and YOLO inference input |
+| NEMA 17 Stepper Motors (×4) | X, Y, Z axis motion |
+| CNC Shield V3 + A4988 Drivers | Stepper motor drive |
+| 12V Vacuum Pump + IRF520 MOSFET | Component pick and release |
+| Sigma Aluminum Profiles | Machine frame |
+
+### Operating System and Packages
+
+- **OS:** Raspberry Pi OS (64-bit)
+- **Runtime:** Docker (python:3.13-slim base image)
+- **Python packages:** Flask, Flask-SocketIO, OpenCV, 
+  ONNX Runtime, NumPy (see `requirements.txt`)
+- **Arduino firmware:** GRBL (motor controller), 
+  custom test station firmware
+
+### Applications
+
+- Autonomous 3-axis pick-and-place cycle (8 component slots)
+- Electrical component testing via voltage divider circuit
+  (resistance measurement and diode polarity detection)
+- Real-time browser dashboard (HTML5 + CSS3 + vanilla JavaScript)
+- WebSocket-based bidirectional communication (Flask-SocketIO)
+- Live MJPEG camera stream with YOLOv8 / ONNX Runtime overlay
+- Placement accuracy verification (IoU, pixel distance, error percentage)
+- REST API (`/api/status`, `/api/camera/stream`, `/api/vision/detect`, etc.)
+
+### Services
+
+- **camera_server.py** - runs on host OS, captures frames via 
+  `rpicam-vid`, serves MJPEG on port 5001
+- **Flask app (Docker)** - serves dashboard and handles all 
+  WebSocket events on port 5000
+- **ZeroTier VPN** - optional remote access without port forwarding
+
+---
+
+## Repository Structure
+> [!NOTE]
+> Edit after project upload.
+```
+capstoneproject-grup-4/
+├── code/
+│   ├── app/
+│   │   ├── ???
+│   ├── arduino/
+│   │   ├── test_station/
+│   │   │   └── test_station.ino ???
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── entrypoint.sh
+│   └── requirements.txt
+├── docs/
+│   ├── architecture.png
+│   ├── dashboard.png
+│   └── machine.png
+└── README.md
 ```
 
+---
+
+## Installation
+### Prerequisites
+
+- Raspberry Pi 4 with Raspberry Pi OS (64-bit)
+- Docker and Docker Compose installed
+- ZeroTier client installed (optional, for remote access)
+- Arduino Uno ×2 - one flashed with GRBL firmware, 
+  one with test station firmware
+
+### Flash Arduino Firmware
+```bash
+# Test station firmware
+# Open arduino/test_station/ in Arduino IDE and upload to Arduino Uno
+
+# GRBL motor controller
+# Open arduino/grbl/ in Arduino IDE and upload to Arduino Uno
+```
+
+### Run the Application
+```bash
+# 1. Clone the repository
+git clone https://github.com/ELE495-2526Spring/capstoneproject-grup-4.git
+cd capstoneproject-grup-4
+
+# 2. Start the camera server on the host (separate terminal)
+python3 app/camera_server.py
+
+# 3. Build and run the Docker container
+docker compose up --build
+```
+
+Dashboard will be available at `http://<raspberry-pi-ip>:5000`.
+
+### Remote Access via ZeroTier (Optional)
+```bash
+# Install ZeroTier
+curl -s https://install.zerotier.com | sudo bash
+
+# Join your network
+sudo zerotier-cli join <network-id>
+
+# Authorize the device at https://my.zerotier.com
+# Access dashboard at http://<zerotier-ip>:5000
+```
+
+---
+
 ## Usage
-Provide instructions and examples on how to use the project. Include code snippets or screenshots where applicable.
+
+1. Open `http://<ip>:5000` in a browser
+2. Click **Connect** - establishes serial connections to both Arduinos and opens the camera stream
+3. Once all four indicators (GRBL, Test, Camera, YOLO) turn green, click **Start**
+4. The system runs the full pick-and-place cycle automatically:
+```
+vacuum pick → vision check → test station → measure
+→ identify component → place on PCB or return to slot
+→ placement verification
+```
+
+5. Monitor component status, test measurements, XYZ coordinates, and placement accuracy in real time on the dashboard
+6. Use the G-code input field for manual GRBL commands
+
+---
 
 ## Screenshots
-Include screenshots of the project in action to give a visual representation of its functionality. You can also add videos of running project to YouTube and give a reference to it here. 
+
+### System Architecture
+![General System Overview](docs/architecture.png)
+
+### Interface Architecture  
+![Interface Architecture](docs/interface_architecture.png)
+
+### Dashboard
+![Dashboard](docs/dashboard.jpeg)
+
+### Machine
+![Machine Overview](docs/machine.png)
+
+---
 
 ## Acknowledgements
-Give credit to those who have contributed to the project or provided inspiration. Include links to any resources or tools used in the project.
 
-[Contributor 1](https://github.com/user1)
-[Resource or Tool](https://www.nvidia.com)
+| Contributor | Role | GitHub |
+|---|---|---|
+| Ayşenur Kurt | Image processing, dataset preparation |
+| Eda İnan | Web interface, backend | [@inaneda](https://github.com/inaneda) |
+| Mustafa Buğrahan Özgün | Mechanical design, GRBL integration |
+| Mert Şenel | Test station design and firmware |
+
+### Supervisor
+
+Prof. Dr. Bülent Tavlı - TOBB University of Economics and Technology
+
+### Resources
+| Resource | Link |
+|---|---|
+| Flask-SocketIO | [flask-socketio.readthedocs.io](https://flask-socketio.readthedocs.io) |
+| FastAPI (2nd progress report) | [fastapi.tiangolo.com](https://fastapi.tiangolo.com) |
+| ONNX Runtime | [onnxruntime.ai](https://onnxruntime.ai) |
+| Docker | [docs.docker.com](https://docs.docker.com) |
+| ZeroTier | [docs.zerotier.com](https://docs.zerotier.com) |
+| Ultralytics YOLOv8 | [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) |
+| Protoneer Raspberry-Pi-CNC | [github.com/Protoneer/Raspberry-Pi-CNC](https://github.com/Protoneer/Raspberry-Pi-CNC) |
+| Mokey Laser (mechanical inspiration) | - |
