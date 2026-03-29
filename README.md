@@ -78,7 +78,8 @@ capstoneproject-grup-4/
 │   └── requirements.txt
 ├── docs/
 │   ├── architecture.png
-│   ├── dashboard.png
+│   ├── dashboard.jpeg
+│   ├── interface_architecture.png
 │   └── machine.png
 └── README.md
 ```
