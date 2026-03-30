@@ -234,12 +234,10 @@ Communication is handled via:
 </p>
 
 <p align="center">
-  <img src="docs/error_rate1.png" width="700"/>
+  <img src="docs/error.png" width="700"/>
 </p>
 
-<p align="center">
-  <img src="docs/error_rate2.png" width="700"/>
-</p>
+
 
 ### Machine
 <p align="center">
