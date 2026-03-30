@@ -37,8 +37,19 @@ The system picks electronic components (resistors and diodes) from a feeder plat
 - **Runtime:** Docker (python:3.13-slim base image)
 - **Python packages:** Flask, Flask-SocketIO, OpenCV, 
   ONNX Runtime, NumPy (see `requirements.txt`)
-- **Arduino firmware:** GRBL (motor controller), 
-  custom test station firmware
+- **Arduino firmware:** GRBL (motor controller), custom test station firmware
+
+#### Firmware Architecture
+
+The system uses two separate Arduino boards:
+- **GRBL Controller (Arduino Uno)**  
+  Runs the open-source GRBL firmware to control stepper motors via G-code commands sent over serial communication.
+- **Test Station Controller (Arduino Uno)**  
+  Runs custom firmware for electrical measurement of components (resistance and diode polarity detection).
+
+GRBL is not included in this repository. It can be obtained from:
+https://github.com/gnea/grbl
+The two microcontrollers operate independently and are coordinated by the Raspberry Pi.
 
 ### Applications
 
@@ -69,20 +80,35 @@ The system picks electronic components (resistors and diodes) from a feeder plat
 ```
 capstoneproject-grup-4/
 ├── code/
-│   ├── app/
-│   │   ├── ???
-│   ├── arduino/
-│   │   ├── test_station/
-│   │   │   └── test_station.ino ???
-│   ├── Dockerfile
-│   ├── docker-compose.yml
-│   ├── entrypoint.sh
-│   └── requirements.txt
+│ ├── app/
+│ │ ├── camera_server.py
+│ │ ├── camera_service.py
+│ │ ├── config.py
+│ │ ├── entrypoint.sh
+│ │ ├── grbl.py
+│ │ ├── main.py
+│ │ ├── process.py
+│ │ ├── tester.py
+│ │ ├── templates/
+│ │ │ └── index.html
+│ │ ├── static/
+│ │ │ └── .gitkeep
+│ │ └── vision/
+│ │ ├── inference.py
+│ │ ├── placement_verify.py
+│ │ ├── yolo_runtime.py
+│ │ └── init.py
+│ ├── arduino/
+│ │ └── test_istasyonu.ino
+│ ├── Dockerfile
+│ ├── docker-compose.yml
+│ ├── entrypoint.sh
+│ └── requirements.txt
 ├── docs/
-│   ├── architecture.png
-│   ├── dashboard.jpeg
-│   ├── interface_architecture.png
-│   └── machine.png
+│ ├── architecture.png
+│ ├── dashboard.jpeg
+│ ├── interface_architecture.png
+│ └── machine.png
 └── README.md
 ```
 
@@ -117,6 +143,7 @@ git clone https://github.com/ELE495-2526Spring/capstoneproject-grup-4.git
 cd capstoneproject-grup-4
 
 # 2. Start the camera server on the host (separate terminal)
+cd code
 python3 app/camera_server.py
 
 # 3. Build and run the Docker container
@@ -143,6 +170,9 @@ sudo zerotier-cli join <network-id>
 
 1. Open `http://<ip>:5000` in a browser
 2. Click **Connect** - establishes serial connections to both Arduinos and opens the camera stream
+   - Initializes serial communication with both Arduino boards (GRBL and Test Station)  
+   - Starts the camera stream  
+   - Loads the YOLO inference pipeline
 3. Once all four indicators (GRBL, Test, Camera, YOLO) turn green, click **Start**
 4. The system runs the full pick-and-place cycle automatically:
 ```
@@ -162,6 +192,17 @@ vacuum pick → vision check → test station → measure
 > Screenshots will be updated after project upload.
 
 ### System Architecture
+
+The system consists of three main layers:
+- **Hardware Layer:** CNC mechanics, motors, vacuum system, camera, Arduino boards  
+- **Control Layer:** Raspberry Pi running Flask and coordinating all subsystems  
+- **Perception Layer:** YOLO-based vision system using ONNX Runtime  
+
+Communication is handled via:
+- Serial (Raspberry Pi ↔ Arduino)
+- WebSocket (Frontend ↔ Backend)
+- HTTP (Camera stream)
+
 <p align="center">
   <img src="docs/architecture.png" width="700"/>
 </p>
