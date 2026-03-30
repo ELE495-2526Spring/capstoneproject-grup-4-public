@@ -195,9 +195,7 @@ sudo zerotier-cli join <network-id>
 3. Once all four indicators (GRBL, Test, Camera, YOLO) turn green, click **Start**
 4. The system runs the full pick-and-place cycle automatically:
 ```
-vacuum pick → vision check → test station → measure
-→ identify component → place on PCB or return to slot
-→ placement verification
+vacuum pick → test station → measure → identify component → place on PCB or return to slot → vision check → placement verification
 ```
 
 5. Monitor component status, test measurements, XYZ coordinates, and placement accuracy in real time on the dashboard
