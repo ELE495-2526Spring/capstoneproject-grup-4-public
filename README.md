@@ -10,6 +10,8 @@
 - [Acknowledgements](#acknowledgements)
 
 ---
+VIDEO LINK 
+https://www.youtube.com/watch?v=NENqdKOYT3E
 
 ## Introduction
 This repository contains the complete implementation of an autonomous SMD (Surface Mount Device) pick-and-place machine developed as a capstone project at TOBB University of Economics and Technology (ELE 495, 2025–2026).
