@@ -78,35 +78,35 @@ The two microcontrollers operate independently and are coordinated by the Raspbe
 ```
 capstoneproject-grup-4/
 ├── code/
-│ ├── app/
-│ │ ├── camera_server.py
-│ │ ├── camera_service.py
-│ │ ├── config.py
-│ │ ├── entrypoint.sh
-│ │ ├── grbl.py
-│ │ ├── main.py
-│ │ ├── process.py
-│ │ ├── tester.py
-│ │ ├── templates/
-│ │ │ └── index.html
-│ │ ├── static/
-│ │ │ └── .gitkeep
-│ │ └── vision/
-│ │ ├── inference.py
-│ │ ├── placement_verify.py
-│ │ ├── yolo_runtime.py
-│ │ └── __init__.py
-│ ├── arduino/
-│ │ └── test_istasyonu.ino
-│ ├── Dockerfile
-│ ├── docker-compose.yml
-│ ├── entrypoint.sh
-│ └── requirements.txt
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── process.py
+│   │   ├── grbl.py
+│   │   ├── tester.py
+│   │   ├── camera_server.py
+│   │   ├── camera_service.py
+│   │   ├── config.py
+│   │   ├── entrypoint.sh
+│   │   ├── templates/
+│   │   │   └── index.html
+│   │   ├── static/
+│   │   │   └── .gitkeep
+│   │   └── vision/
+│   │       ├── yolo_runtime.py
+│   │       ├── placement_verify.py
+│   │       ├── inference.py
+│   │       └── __init__.py
+│   ├── arduino/
+│   │   └── test_istasyonu.ino
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── entrypoint.sh
+│   └── requirements.txt
 ├── docs/
-│ ├── architecture.png
-│ ├── dashboard.jpeg
-│ ├── interface_architecture.png
-│ └── machine.png
+│   ├── architecture.png
+│   ├── interface_architecture.png
+│   ├── dashboard.jpeg
+│   └── machine.png
 └── README.md
 ```
 
@@ -207,9 +207,6 @@ vacuum pick → vision check → test station → measure
 
 ## Screenshots
 
-> [!NOTE]
-> Screenshots will be updated after project upload.
-
 ### System Architecture
 
 The system consists of three main layers:
@@ -250,10 +247,10 @@ Communication is handled via:
 
 | Contributor | Role | GitHub |
 |---|---|---|
-| Ayşenur Kurt | Image processing, dataset preparation |
+| Ayşenur Kurt | Image processing, dataset preparation |  |
 | Eda İnan | Web interface, backend | [@inaneda](https://github.com/inaneda) |
-| Mustafa Buğrahan Özgün | Mechanical design, GRBL integration |
-| Mert Şenel | Test station design and firmware | [@mertsenel12](https://github.com/mertsenel12)
+| Mustafa Buğrahan Özgün | Mechanical design, GRBL integration |  |
+| Mert Şenel | Test station design and firmware | [@mertsenel12](https://github.com/mertsenel12) |
 
 ### Supervisor
 
