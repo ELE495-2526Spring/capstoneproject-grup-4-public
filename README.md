@@ -49,6 +49,7 @@ The system uses two separate Arduino boards:
 
 GRBL is not included in this repository. It can be obtained from:
 https://github.com/gnea/grbl
+
 The two microcontrollers operate independently and are coordinated by the Raspberry Pi.
 
 ### Applications
@@ -74,9 +75,6 @@ The two microcontrollers operate independently and are coordinated by the Raspbe
 
 ## Repository Structure
 
-> [!NOTE]
-> Edit after project upload.
-
 ```
 capstoneproject-grup-4/
 ├── code/
@@ -97,7 +95,7 @@ capstoneproject-grup-4/
 │ │ ├── inference.py
 │ │ ├── placement_verify.py
 │ │ ├── yolo_runtime.py
-│ │ └── init.py
+│ │ └── __init__.py
 │ ├── arduino/
 │ │ └── test_istasyonu.ino
 │ ├── Dockerfile
@@ -112,12 +110,7 @@ capstoneproject-grup-4/
 └── README.md
 ```
 
----
-
 ## Installation
-
-> [!NOTE]
-> Edit after project upload.
 
 ### Prerequisites
 
@@ -128,15 +121,39 @@ capstoneproject-grup-4/
   one with test station firmware
 
 ### Flash Arduino Firmware
-```bash
-# Test station firmware
-# Open arduino/test_station/ in Arduino IDE and upload to Arduino Uno
+The system uses two Arduino Uno boards.
 
-# GRBL motor controller
-# Open arduino/grbl/ in Arduino IDE and upload to Arduino Uno
-```
+#### 1. Test Station Firmware (Custom)
+- Open Arduino IDE  
+- Navigate to: `code/arduino/test_istasyonu/`  
+- Open `test_istasyonu.ino`  
+- Select the correct board and port  
+- Click **Upload**
+
+---
+
+### 2. GRBL Motor Controller Firmware
+
+GRBL is an external open-source firmware and is not included in this repository.
+
+- Download GRBL from: https://github.com/gnea/grbl  
+- In Arduino IDE, go to:  
+  `File → Examples → grbl → grblUpload`  
+- Select:
+  - Board: Arduino Uno  
+  - Correct COM port  
+- Upload the firmware to the second Arduino
+  
+---
+
+### Notes
+
+- Upload firmware to each Arduino separately  
+- GRBL communicates at **115200 baud rate**  
+- Make sure no other program is using the serial port
 
 ### Run the Application
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/ELE495-2526Spring/capstoneproject-grup-4.git
@@ -144,6 +161,7 @@ cd capstoneproject-grup-4
 
 # 2. Start the camera server on the host (separate terminal)
 cd code
+# Start camera server (host OS)
 python3 app/camera_server.py
 
 # 3. Build and run the Docker container
@@ -153,6 +171,7 @@ docker compose up --build
 Dashboard will be available at `http://<raspberry-pi-ip>:5000`.
 
 ### Remote Access via ZeroTier (Optional)
+
 ```bash
 # Install ZeroTier
 curl -s https://install.zerotier.com | sudo bash
