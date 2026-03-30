@@ -193,7 +193,7 @@ vacuum pick → vision check → test station → measure
 | Ayşenur Kurt | Image processing, dataset preparation |
 | Eda İnan | Web interface, backend | [@inaneda](https://github.com/inaneda) |
 | Mustafa Buğrahan Özgün | Mechanical design, GRBL integration |
-| Mert Şenel | Test station design and firmware |
+| Mert Şenel | Test station design and firmware | [@mertsenel12](https://github.com/mertsenel12)
 
 ### Supervisor
 
