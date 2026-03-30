@@ -132,7 +132,7 @@ The system uses two Arduino Uno boards.
 
 ---
 
-### 2. GRBL Motor Controller Firmware
+#### 2. GRBL Motor Controller Firmware
 
 GRBL is an external open-source firmware and is not included in this repository.
 
