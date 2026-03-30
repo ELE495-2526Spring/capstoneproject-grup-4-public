@@ -243,6 +243,9 @@ Communication is handled via:
 <p align="center">
   <img src="docs/machine.png" width="700"/>
 </p>
+<p align="center">
+  <img src="docs/machine2.jpeg" width="700"/>
+</p>
 
 ---
 
